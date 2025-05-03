@@ -1,0 +1,85 @@
+# ShowTrackr - Changelog
+
+Version history for the ShowTrackr application.
+
+---
+
+## [0.2.0] - 2025-05-02
+
+### Added
+
+- `date_watched` field to database model and add/edit form.
+- Filtering functionality by Status, Type, Release Year (Checkboxes), and Rating Range via filter dropdown.
+- Sorting functionality by Date Watched, Date Added, Title, Year, and Rating via sort dropdown.
+- Ascending/Descending toggle for sorting options.
+- Nulls-last logic for sorting nullable fields (Year, Rating, Date Watched).
+- Out-of-Band (OOB) HTMX swaps to update filter/sort control UI dynamically.
+- About page (`/about`) with tabs for About, Changelog, and Feedback sections.
+- Changelog timeline using DaisyUI component.
+- Info icon link in footer pointing to the About page.
+
+### Changed
+
+- Refactored watchlist loading route (`/load_watchlist`) to handle both HTMX partial requests and full page reloads correctly, fixing errors when refreshing pages with filter/sort parameters in the URL.
+- Refactored some functions for better readability and maintainability.
+
+### Fixed
+
+- Filter "Reset" button functionality restored.
+- Case-insensitive sorting for Titles.
+- Corrected minor styling issues on About page tabs (`tabs-lifted`).
+- Ensured filter/sort controls are hidden on the About page.
+
+---
+
+## [0.1.1] - 2025-04-25
+
+### Added
+
+- List view now displays grouped Month/Day based primarily on `date_watched`.
+- Visual star-based rating display (e.g., "8 ⭐").
+- SVG icons for external quick links (IMDb, TMDb, Letterboxd).
+- Poster hover tooltip showing a larger preview.
+- User setting on Settings page to configure pagination size (10-50 items).
+- Direct page number input in pagination controls.
+- Custom 404 and 500 error page templates styled with DaisyUI.
+- JavaScript warning prompt for unsaved changes when closing the add/edit modal.
+- Favicon files (`.ico`, `.png`).
+- "Inter" font via Google Fonts.
+- Theme selector added to welcome section for quick access.
+
+### Changed
+
+- Updated project name to "ShowTrackr" and added motto.
+- Updated footer layout using DaisyUI components and added creator/repo links.
+- Refined overall color scheme to use theme-aware DaisyUI base colors instead of fixed colors.
+- Improved list view column alignment (centering).
+- Improved poster placeholder appearance (theme-aware background, "Movie"/"TV" text).
+- Improved UI feedback using DaisyUI Toasts instead of browser alerts.
+- Improved reliability of add/edit modal closing after successful save/delete.
+- Changed default items per page from 20 to 15.
+
+### Fixed
+
+- Resolved `AttributeError: 'HTMX' object has no attribute 'on'` error by ensuring HTMX is correctly initialized.
+- Corrected database `OperationalError` related to `NULLS LAST` syntax in SQLite by switching to `func.coalesce` for sorting.
+
+---
+
+## [0.1.0] - 2025-04-18
+
+### Added
+
+- Initial project structure (Flask, Blueprints, `src/`, `data/`).
+- Core dependencies (`Flask`, `Flask-SQLAlchemy`, `Flask-Migrate`, `Flask-HTMX`, `python-dotenv`).
+- Basic `WatchlistItem` database model.
+- Database initialization and migration setup using Flask-Migrate.
+- Core application setup in `src/watchlist/__init__.py`.
+- Basic routes for main page (`/`), add/edit forms, saving, deleting.
+- Templates: `base.html`, `index.html`, `_watchlist_items.html`, `_add_edit_item_form.html`, `settings.html`, `_form_error.html`.
+- Functionality: Add, View (List), Edit, Delete items via HTMX modals.
+- Basic list view layout mimicking user-provided image.
+- Basic pagination controls (Prev/Next).
+- Settings page with Theme switcher (Light, Cupcake, Dark, Dracula).
+- Local SQLite database storage in `data/database.db`.
+- Configuration via `data/.env` file (`SECRET_KEY`, `FLASK_APP`, etc.).
