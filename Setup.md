@@ -116,4 +116,4 @@ After running the setup script, **you still need to perform Step 3 (Configure `.
 
 ---
 
-Setup is complete! You can now proceed to [Running the Application](./running.md).
+Setup is complete! You can now proceed to [Running the Application](./Running).
