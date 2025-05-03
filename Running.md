@@ -82,7 +82,7 @@ WARNING: This is a development server. Do not use it in a production deployment.
 Press CTRL+C to quit
 ```
 
-## 4. Access ShowTrackr
+**4. Access ShowTrackr**
 
 Open your web browser (like Chrome, Firefox, Edge, Safari) and navigate to the address provided in the terminal, which is typically:
 
@@ -90,7 +90,7 @@ Open your web browser (like Chrome, Firefox, Edge, Safari) and navigate to the a
 
 You should now see the ShowTrackr application interface.
 
-## 5. Stopping the Application
+**5. Stopping the Application**
 
 To stop the web server:
 
