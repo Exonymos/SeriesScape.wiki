@@ -1,6 +1,6 @@
 # ShowTrackr - Running the Application
 
-After completing the [Setup Guide](./setup.md), follow these steps to run ShowTrackr.
+After completing the [Setup Guide](./Setup), follow these steps to run ShowTrackr.
 
 There are two main ways to run the application: using the provided convenience scripts or executing the individual commands manually.
 
