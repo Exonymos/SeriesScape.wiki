@@ -4,6 +4,17 @@ Version history for the ShowTrackr application.
 
 ---
 
+## [0.2.1] - 2025-05-09
+
+### Added
+
+- Search functionality for TV shows and movies by title.
+- Shortcut key for search input field (Ctrl + K).
+- Feedback form for users to share their thoughts on the application.
+- Feedback collection in an online Google Sheet for easy access and management. You can view the feedback Google Sheet [here](https://docs.google.com/spreadsheets/d/1OW1PQTpdOcJK3bWLHsjkNuHZBkXp_RpLMel4IlDMrLg).
+
+---
+
 ## [0.2.0] - 2025-05-02
 
 ### Added
