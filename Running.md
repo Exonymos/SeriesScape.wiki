@@ -1,100 +1,76 @@
 # ShowTrackr - Running the Application
 
-After completing the [Setup Guide](./Setup), follow these steps to run ShowTrackr.
+This guide explains how to run the ShowTrackr application after you have successfully completed the [Setup Guide](./Setup).
 
-There are two main ways to run the application: using the provided convenience scripts or executing the individual commands manually.
+## Using the Run Scripts (Recommended)
 
-## Option 1: Using the Run Scripts (Recommended)
+The project provides convenient scripts to start the application. These scripts handle activating the virtual environment, ensuring database migrations are up-to-date, and launching the Flask development server.
 
-The project includes scripts (`run.sh` for Linux/macOS, `run.bat` for Windows) to simplify the startup process. These scripts typically handle:
-
-- Activating the virtual environment.
-- Applying any pending database migrations (`flask db upgrade`).
-- Starting the Flask development web server.
-
-1.  **Navigate:** Open your terminal or command prompt and navigate to the project's root directory (`showtrackr-web`).
-2.  **Run the Script:**
-    - **Linux/macOS:**
-      ```bash
-      # Ensure the script is executable (only need to do once)
-      chmod +x run.sh
-      # Run the script (activates venv, runs migrations, starts server)
-      ./run.sh
-      ```
+1.  **Open your Terminal:**
+    - **Windows:** Open Command Prompt or PowerShell.
+    - **Linux:** Open your preferred terminal application.
+2.  **Navigate to Project Directory:** Change your current directory to the root of the ShowTrackr project (e.g., `cd path/to/ShowTrackr-Web`).
+3.  **Execute the Run Script:**
     - **Windows:**
-      ```bash
-      # Run the batch script (activates venv, runs migrations, starts server)
+      ```batch
       .\run.bat
       ```
+    - **Linux (e.g., Ubuntu):**
+      ```bash
+      bash run.sh
+      ```
+      (If you haven't already, you might need to make it executable first: `chmod +x run.sh`, then you can run `./run.sh`)
 
-You should see output indicating that migrations are being checked/applied and that the Flask development server is starting. It will usually display an address like `http://127.0.0.1:5000/`. Proceed to Step 4.
+The script will output messages indicating its progress:
 
-## Option 2: Running Individual Commands Manually
-
-If you prefer to run the steps individually or if the scripts encounter issues, follow these commands:
-
-**1. Activate Virtual Environment**
-
-Ensure your virtual environment is active. If not:
-
-- **Navigate:** Open your terminal or command prompt and navigate to the project's root directory (`showtrackr-web`).
-- **Activate:**
-  - **Windows (Command Prompt):** `.\.venv\Scripts\activate.bat`
-  - **Windows (PowerShell):** `.\.venv\Scripts\Activate.ps1`
-  - **macOS / Linux (Bash/Zsh):** `source .venv/bin/activate`
-
-You should see `(.venv)` at the beginning of your prompt.
-
-**2. Apply Database Migrations**
-
-This step ensures your database schema matches the application's models. It's safe to run even if no changes are needed.
-
-- **Set `FLASK_APP` Environment Variable (if not set by `.env`):**
-
-  - Windows (PowerShell): `$env:FLASK_APP="src/watchlist"`
-  - Windows (cmd): `set FLASK_APP=src/watchlist`
-  - macOS/Linux: `export FLASK_APP="src/watchlist"`
-    _(Note: The `create_app` function now loads `.env`, so explicitly setting `FLASK_APP` here might only be necessary if `.env` loading fails or for direct `flask` command use outside the run scripts)._
-
-- **Run Upgrade Command:**
-  ```bash
-  flask db upgrade
+- Activating virtual environment...
+- Ensuring database migrations are up-to-date...
+- Starting Flask development server...
+- It will typically end with lines like:
   ```
-  You should see output indicating the database schema is up-to-date or showing migration steps being applied.
+   * Running on http://127.0.0.1:5000
+  Press CTRL+C to quit.
+  ```
 
-**3. Start the Flask Development Server**
+## Manual Execution (Alternative)
 
-This command starts the local web server.
+If you prefer or if the scripts have issues, you can run the necessary commands manually:
 
-```bash
-flask run
-```
+1.  **Activate Virtual Environment:**
 
-_(Ensure `FLASK_APP` is set as described in step 2, or rely on the `.env` file being loaded by Flask)._
+    - Ensure you are in the project root directory.
+    - **Windows (Command Prompt):** `.\.venv\Scripts\activate.bat`
+    - **Windows (PowerShell):** `.\.venv\Scripts\Activate.ps1`
+    - **Linux:** `source .venv/bin/activate`
+      Your prompt should now indicate the active virtual environment (e.g., `(.venv)`).
 
-The terminal will display output similar to this:
+2.  **Set `FLASK_APP` (if necessary):**
+    Flask needs to know where your application is. This is usually handled by the `.env` file, but you can set it explicitly if needed.
 
-```
- * Serving Flask app 'src/watchlist'
- * Debug mode: on
-WARNING: This is a development server. Do not use it in a production deployment. Use a production WSGI server instead.
- * Running on http://127.0.0.1:5000
-Press CTRL+C to quit
-```
+    - Windows (PowerShell): `$env:FLASK_APP="src/watchlist"`
+    - Windows (cmd): `set FLASK_APP=src/watchlist`
+    - Linux: `export FLASK_APP="src/watchlist"`
 
-**4. Access ShowTrackr**
+3.  **Apply Database Migrations:**
+    This ensures your database schema is current.
 
-Open your web browser (like Chrome, Firefox, Edge, Safari) and navigate to the address provided in the terminal, which is typically:
+    ```bash
+    flask db upgrade
+    ```
 
-**[http://127.0.0.1:5000](http://127.0.0.1:5000)**
+4.  **Start the Flask Server:**
+    This command starts the development web server.
 
-You should now see the ShowTrackr application interface.
+    ```bash
+    flask run
+    ```
 
-**5. Stopping the Application**
+    You will see output indicating the server is running, usually on `http://127.0.0.1:5000`.
 
-To stop the web server:
+## Accessing ShowTrackr in Your Browser
 
-1.  Go back to the terminal window where the application is running (`flask run` or the run script).
-2.  Press `Ctrl + C`.
+Once the server is running (either via script or manually), open your web browser (e.g., Chrome, Firefox, Edge) and go to:
 
-You might need to press it a couple of times. The server will shut down, and you'll return to your normal terminal prompt. Remember to deactivate your virtual environment if you're finished (`deactivate`).
+➡️ **[http://127.0.0.1:5000](http://127.0.0.1:5000)**
+
+You should see the ShowTrackr application.
