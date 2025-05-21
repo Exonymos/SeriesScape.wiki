@@ -4,7 +4,37 @@ Version history for the ShowTrackr application.
 
 ---
 
-## [0.2.1] - 2025-05-09
+## [[0.3.0]](https://github.com/Exonymos/ShowTrackr-Web/releases/tag/0.3.0) - 2025-05-21
+
+### Added
+
+- Data export and import functionality for watchlist items via the Settings page (JSON format).
+- Comprehensive test suite for WatchlistItem model, settings, and item management routes.
+- Extensive tests for data import/export, validation, and error handling.
+- Additional validation for pagination size and theme selection in settings.
+- Improved error handling and user feedback for invalid import files and malformed data.
+
+### Changed
+
+- Updated dependencies, including Flask upgraded to 3.1.1.
+- Enhanced validation logic for watchlist item fields (year, rating, date formats).
+- Improved setup scripts and documentation for environment and database initialization.
+- Improved test coverage and reliability for settings and item routes.
+
+### Fixed
+
+- Fixed issues with invalid or missing data during import (skips and logs problematic items).
+- Fixed error handling for malformed JSON and invalid file types during import.
+- Fixed session and configuration handling in tests for more robust test isolation.
+- Fixed minor issues in pagination and theme selection logic.
+
+<div align="right">
+  <a href="#table-of-contents">Back to Top</a>
+</div>
+
+---
+
+## [[0.2.1]](https://github.com/Exonymos/ShowTrackr-Web/releases/tag/0.2.1) - 2025-05-09
 
 ### Added
 
@@ -13,9 +43,13 @@ Version history for the ShowTrackr application.
 - Feedback form for users to share their thoughts on the application.
 - Feedback collection in an online Google Sheet for easy access and management. You can view the feedback Google Sheet [here](https://docs.google.com/spreadsheets/d/1OW1PQTpdOcJK3bWLHsjkNuHZBkXp_RpLMel4IlDMrLg).
 
+<div align="right">
+  <a href="#table-of-contents">Back to Top</a>
+</div>
+
 ---
 
-## [0.2.0] - 2025-05-02
+## [[0.2.0]](https://github.com/Exonymos/ShowTrackr-Web/releases/tag/0.2.0) - 2025-05-02
 
 ### Added
 
@@ -40,6 +74,10 @@ Version history for the ShowTrackr application.
 - Case-insensitive sorting for Titles.
 - Corrected minor styling issues on About page tabs (`tabs-lifted`).
 - Ensured filter/sort controls are hidden on the About page.
+
+<div align="right">
+  <a href="#table-of-contents">Back to Top</a>
+</div>
 
 ---
 
@@ -75,6 +113,10 @@ Version history for the ShowTrackr application.
 - Resolved `AttributeError: 'HTMX' object has no attribute 'on'` error by ensuring HTMX is correctly initialized.
 - Corrected database `OperationalError` related to `NULLS LAST` syntax in SQLite by switching to `func.coalesce` for sorting.
 
+<div align="right">
+  <a href="#table-of-contents">Back to Top</a>
+</div>
+
 ---
 
 ## [0.1.0] - 2025-04-18
@@ -94,3 +136,7 @@ Version history for the ShowTrackr application.
 - Settings page with Theme switcher (Light, Cupcake, Dark, Dracula).
 - Local SQLite database storage in `data/database.db`.
 - Configuration via `data/.env` file (`SECRET_KEY`, `FLASK_APP`, etc.).
+
+<div align="right">
+  <a href="#table-of-contents">Back to Top</a>
+</div>
