@@ -8,36 +8,56 @@ This guide provides detailed instructions for setting up the ShowTrackr applicat
     - **Check Installation:** Open your terminal or command prompt and type `python --version` or `python3 --version`.
     - **Download:** If you don't have Python or need a newer version, download it from the official website: [python.org/downloads/](https://www.python.org/downloads/)
     - **Installation Note:** During installation (especially on Windows), ensure you check the box that says **"Add Python X.Y to PATH"**.
-2.  **Git (Optional):** Required only if you want to clone the repository directly. You can download the code as a ZIP file otherwise. [git-scm.com/downloads](https://git-scm.com/downloads)
+2.  **Git (Optional):** Required only if you want to clone the repository directly. You can download the code as a ZIP file otherwise. [Git Download](https://git-scm.com/downloads)
 
 ## Getting the Code
 
 Choose one of the following methods:
 
-**Method A: Using Git (Recommended for updates)**
+**Method A: Downloading ZIP**
+
+1.  Go to the GitHub repository: [github.com/Exonymos/ShowTrackr-Web](https://github.com/Exonymos/ShowTrackr-Web)
+2.  Click the green "<> Code" button.
+3.  Select "Download ZIP".
+4.  Extract the downloaded ZIP file to a location of your choice.
+5.  Open your terminal or command prompt and navigate into the extracted folder (e.g., `cd path/to/ShowTrackr-Web-main`).
+
+**Method B: Using Git (for latest updates)**
 
 1.  Open your terminal or command prompt.
 2.  Navigate to the directory where you want to store the project.
 3.  Clone the repository:
     ```bash
-    git clone https://github.com/Exonymos/showtrackr-web.git
+    git clone https://github.com/Exonymos/ShowTrackr-Web.git
     ```
 4.  Change into the project directory:
     ```bash
-    cd showtrackr-web
+    cd ShowTrackr-Web
     ```
-
-**Method B: Downloading ZIP**
-
-1.  Go to the GitHub repository: [github.com/Exonymos/showtrackr-web](https://github.com/Exonymos/showtrackr-web)
-2.  Click the green "<> Code" button.
-3.  Select "Download ZIP".
-4.  Extract the downloaded ZIP file to a location of your choice.
-5.  Open your terminal or command prompt and navigate into the extracted folder (e.g., `cd path/to/showtrackr-web-main`).
 
 ## Setup Steps
 
-These steps assume you are in the project's root directory (`showtrackr-web`) in your terminal.
+These steps assume you are in the project's root directory (`ShowTrackr-Web`) in your terminal.
+
+**Recommended: Using Setup Scripts (Easiest)**
+
+The project includes convenience scripts to automate the setup process (creating the virtual environment and installing requirements):
+
+- **Linux/macOS:**
+  ```bash
+  chmod +x setup.sh  # Make executable (only need to do once)
+  ./setup.sh
+  ```
+- **Windows:**
+  ```bash
+  .\setup.bat
+  ```
+
+After running the setup script, **you still need to perform Step 3 (Configure `.env`) manually.** Remember to activate the virtual environment (`source .venv/bin/activate` or `.\.venv\Scripts\activate`) before running the application.
+
+---
+
+**Manual Setup (If you prefer to do it yourself)**
 
 **1. Create and Activate Virtual Environment (Highly Recommended)**
 
@@ -98,21 +118,26 @@ The application needs a secret key for security. This is stored in a `.env` file
   Copy the output and paste it between the single quotes for `SECRET_KEY=`.
 - **Security:** The `.gitignore` file is configured to prevent the `data/` directory (including `.env` and your database) from being accidentally committed to Git. **Never share your `.env` file or commit it to version control.**
 
-**Alternative: Using Setup Scripts (Optional)**
+---
 
-The project includes convenience scripts (`setup.sh` for Linux/macOS, `setup.bat` for Windows) that attempt to automate steps 1 and 2 (creating the venv and installing requirements).
+**4. Initialize the Database (First Time Only)**
 
-- **Linux/macOS:**
+If this is your first time setting up the project, you need to initialize the database and create the tables:
+
+- **If the `migrations/` folder does not exist, run:**
   ```bash
-  chmod +x setup.sh  # Make executable (only need to do once)
-  ./setup.sh
+  flask db init
   ```
-- **Windows:**
+- **Create the initial migration:**
   ```bash
-  .\setup.bat
+  flask db migrate -m "Initial migration"
+  ```
+- **Apply the migration to create the tables:**
+  ```bash
+  flask db upgrade
   ```
 
-After running the setup script, **you still need to perform Step 3 (Configure `.env`) manually.** Remember to activate the virtual environment (`source .venv/bin/activate` or `.\.venv\Scripts\activate`) before running the application if the setup script doesn't leave it active.
+You only need to run these commands once for a new setup, or after changing the database models.
 
 ---
 
