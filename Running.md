@@ -1,3 +1,4 @@
+
 # ShowTrackr - Running the Application
 
 This guide explains how to run the ShowTrackr application after you have successfully completed the [Setup Guide](./Setup).
@@ -7,18 +8,26 @@ This guide explains how to run the ShowTrackr application after you have success
 The project provides convenient scripts to start the application. These scripts handle activating the virtual environment, ensuring database migrations are up-to-date, and launching the Flask development server.
 
 1.  **Open your Terminal:**
+
     - **Windows:** Open Command Prompt or PowerShell.
     - **Linux:** Open your preferred terminal application.
+
 2.  **Navigate to Project Directory:** Change your current directory to the root of the ShowTrackr project (e.g., `cd path/to/ShowTrackr-Web`).
+
 3.  **Execute the Run Script:**
+
     - **Windows:**
+
       ```batch
-      .\run.bat
+      run.bat
       ```
-    - **Linux (e.g., Ubuntu):**
+
+    - **Linux:**
+
       ```bash
       bash run.sh
       ```
+
       (If you haven't already, you might need to make it executable first: `chmod +x run.sh`, then you can run `./run.sh`)
 
 The script will output messages indicating its progress:
@@ -47,9 +56,9 @@ If you prefer or if the scripts have issues, you can run the necessary commands 
 2.  **Set `FLASK_APP` (if necessary):**
     Flask needs to know where your application is. This is usually handled by the `.env` file, but you can set it explicitly if needed.
 
-    - Windows (PowerShell): `$env:FLASK_APP="src/watchlist"`
-    - Windows (cmd): `set FLASK_APP=src/watchlist`
-    - Linux: `export FLASK_APP="src/watchlist"`
+    - **Windows (Command Prompt):** `set FLASK_APP=src/watchlist`
+    - **Windows (PowerShell):** `$env:FLASK_APP="src/watchlist"`
+    - **Linux:** `export FLASK_APP="src/watchlist"`
 
 3.  **Apply Database Migrations:**
     This ensures your database schema is current.
